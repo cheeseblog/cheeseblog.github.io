@@ -1,9 +1,15 @@
 import datetime
 import os
 import random
+import time
 from google import genai
+from google.genai import errors
 
-MODEL_NAME = "gemini-3.8-flash"
+# メインモデルが503混雑エラーのときは予備モデルへ自動切り替え
+CANDIDATE_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-2.5-flash",
+]
 
 # 検索需要が高く、2,000円〜1万円前後でレビュー記事が書きやすいキーワードプール
 TARGET_GENRES = [
@@ -130,11 +136,29 @@ TARGET_GENRES = [
 ]
 
 
+def generate_with_fallback(client: genai.Client, prompt: str, retries_per_model: int = 4) -> str:
+    last_error = None
+    for model_name in CANDIDATE_MODELS:
+        for attempt in range(1, retries_per_model + 1):
+            try:
+                print(f"モデル [{model_name}] で生成を試行中（{attempt}/{retries_per_model}）...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                )
+                return (response.text or "").strip()
+            except errors.ServerError as exc:
+                last_error = exc
+                wait_sec = 10 * attempt
+                print(f"[{model_name}] サーバー混雑（{exc.code}）。{wait_sec}秒待機して再試行します...")
+                time.sleep(wait_sec)
+        print(f"[{model_name}] が混雑中のため、次の予備モデルに切り替えます。")
+    if last_error:
+        raise last_error
+    return ""
+
+
 def fetch_rakuten_product_data() -> dict | None:
-    """
-    将来の楽天デベロッパーズAPI連携用のプレースホルダー。
-    API復旧・ID設定後に、実在する商品名・型番・価格・レビュー件数・評価・画像URL・購入URLを取得して返す。
-    """
     app_id = os.environ.get("RAKUTEN_APP_ID")
     affiliate_id = os.environ.get("RAKUTEN_AFFILIATE_ID")
     if not app_id or not affiliate_id:
@@ -210,12 +234,7 @@ def main() -> None:
         f"Geminiに和英併記記事の生成を依頼中... "
         f"(カテゴリ: {selected_genre['category']}, キーワード: {selected_keyword})"
     )
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-    )
-
-    raw_text = (response.text or "").strip()
+    raw_text = generate_with_fallback(client, prompt)
     lines = raw_text.splitlines()
 
     article_title = lines[0].replace("#", "").replace('"', "”").strip() if lines else ""
