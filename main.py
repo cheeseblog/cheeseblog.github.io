@@ -5,9 +5,7 @@ import time
 from google import genai
 from google.genai import errors
 
-CANDIDATE_MODELS = [
-    "gemini-3.8-flash",
-]
+MODEL_NAME = "gemini-3.8-flash"
 
 # 検索需要が高く、2,000円〜1万円前後でレビュー記事が書きやすいキーワードプール
 TARGET_GENRES = [
@@ -134,24 +132,21 @@ TARGET_GENRES = [
 ]
 
 
-def generate_with_fallback(client: genai.Client, prompt: str, retries_per_model: int = 5) -> str:
-    last_error = None
-    for model_name in CANDIDATE_MODELS:
-        for attempt in range(1, retries_per_model + 1):
-            try:
-                print(f"モデル [{model_name}] で生成を試行中（{attempt}/{retries_per_model}）...")
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                )
-                return (response.text or "").strip()
-            except errors.ServerError as exc:
-                last_error = exc
-                wait_sec = 15 * attempt
-                print(f"[{model_name}] サーバー混雑（{exc.code}）。{wait_sec}秒待機して再試行します...")
-                time.sleep(wait_sec)
-    if last_error:
-        raise last_error
+def generate_with_retry(client: genai.Client, prompt: str, max_retries: int = 5) -> str:
+    for attempt in range(1, max_retries + 1):
+        try:
+            print(f"[{MODEL_NAME}] で生成を試行中（{attempt}/{max_retries}）...")
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+            )
+            return (response.text or "").strip()
+        except errors.ServerError as exc:
+            if attempt == max_retries:
+                raise
+            wait_sec = 15 * attempt
+            print(f"[{MODEL_NAME}] サーバー混雑（{exc.code}）。{wait_sec}秒待機して再試行します...")
+            time.sleep(wait_sec)
     return ""
 
 
@@ -231,7 +226,7 @@ def main() -> None:
         f"Geminiに和英併記記事の生成を依頼中... "
         f"(カテゴリ: {selected_genre['category']}, キーワード: {selected_keyword})"
     )
-    raw_text = generate_with_fallback(client, prompt)
+    raw_text = generate_with_retry(client, prompt)
     lines = raw_text.splitlines()
 
     article_title = lines[0].replace("#", "").replace('"', "”").strip() if lines else ""
