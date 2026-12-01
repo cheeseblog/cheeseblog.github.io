@@ -5,10 +5,8 @@ import time
 from google import genai
 from google.genai import errors
 
-# メインモデルが503混雑エラーのときは予備モデルへ自動切り替え
 CANDIDATE_MODELS = [
     "gemini-3.8-flash",
-    "gemini-2.5-flash",
 ]
 
 # 検索需要が高く、2,000円〜1万円前後でレビュー記事が書きやすいキーワードプール
@@ -136,7 +134,7 @@ TARGET_GENRES = [
 ]
 
 
-def generate_with_fallback(client: genai.Client, prompt: str, retries_per_model: int = 4) -> str:
+def generate_with_fallback(client: genai.Client, prompt: str, retries_per_model: int = 5) -> str:
     last_error = None
     for model_name in CANDIDATE_MODELS:
         for attempt in range(1, retries_per_model + 1):
@@ -149,10 +147,9 @@ def generate_with_fallback(client: genai.Client, prompt: str, retries_per_model:
                 return (response.text or "").strip()
             except errors.ServerError as exc:
                 last_error = exc
-                wait_sec = 10 * attempt
+                wait_sec = 15 * attempt
                 print(f"[{model_name}] サーバー混雑（{exc.code}）。{wait_sec}秒待機して再試行します...")
                 time.sleep(wait_sec)
-        print(f"[{model_name}] が混雑中のため、次の予備モデルに切り替えます。")
     if last_error:
         raise last_error
     return ""
