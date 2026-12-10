@@ -5,25 +5,50 @@
 
 /* ===== 見やすくカラフルに：記事デザイン ===== */
 
+/* 記事本文：読みやすい幅と余白 */
+.post-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.post-content h1 {
+  font-size: 1.7em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* リンク：青で上品に */
+.post-content a {
+  color: #2563eb;
+  text-decoration: none;
+  border-bottom: 1px solid #bfdbfe;
+}
+.post-content a:hover {
+  color: #1d4ed8;
+  border-bottom-color: #2563eb;
+}
+
 /* 見出し：色付きの帯 */
 .post-content h2 {
   background: linear-gradient(90deg, #0e7490, #2563eb);
   color: #fff;
   padding: 10px 14px;
   border-radius: 8px;
-  margin-top: 2em;
+  margin-top: 2.2em;
+  margin-bottom: 1em;
   font-size: 1.35em;
+  letter-spacing: 0.02em;
 }
 .post-content h3 {
   border-left: 6px solid #f59e0b;
   padding-left: 10px;
-  margin-top: 1.6em;
+  margin-top: 1.8em;
+  margin-bottom: 0.8em;
 }
 
 /* 商品画像：中央寄せ・角丸・影 */
 .post-content img {
   display: block;
-  margin: 1em auto;
+  margin: 1.2em auto;
   max-width: 420px;
   width: 100%;
   border-radius: 12px;
@@ -34,7 +59,7 @@
 .post-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1em 0;
+  margin: 1.2em 0;
   font-size: 0.95em;
   border-radius: 8px;
   overflow: hidden;
@@ -68,7 +93,7 @@
 .callout {
   border-radius: 10px;
   padding: 14px 18px;
-  margin: 1.2em 0;
+  margin: 1.4em 0;
 }
 .callout p { margin: 0.4em 0; }
 
@@ -125,4 +150,5 @@
     font-size: 0.85em;
   }
   .post-content h2 { font-size: 1.15em; }
+  .post-content { max-width: 100%; }
 }
