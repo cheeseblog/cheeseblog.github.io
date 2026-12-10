@@ -3,12 +3,13 @@
 
 @import "minima";
 
-/* ===== 見やすくカラフルに：記事デザイン ===== */
+/* ===== 見やすく・オシャレに：記事デザイン ===== */
 
-/* 記事本文：読みやすい幅と余白 */
+/* 記事本文：読みやすい幅と余白、少しだけ柔らかい文字色 */
 .post-content {
   max-width: 720px;
   margin: 0 auto;
+  color: #1e293b;
 }
 .post-content h1 {
   font-size: 1.7em;
@@ -27,7 +28,17 @@
   border-bottom-color: #2563eb;
 }
 
-/* 見出し：色付きの帯 */
+/* 区切り線：グラデーションの細いライン */
+.post-content hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, #0e7490, #2563eb, #f59e0b);
+  border-radius: 2px;
+  margin: 2em 0;
+  opacity: 0.5;
+}
+
+/* 見出し：色付きの帯＋ほんのり影 */
 .post-content h2 {
   background: linear-gradient(90deg, #0e7490, #2563eb);
   color: #fff;
@@ -37,6 +48,7 @@
   margin-bottom: 1em;
   font-size: 1.35em;
   letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 .post-content h3 {
   border-left: 6px solid #f59e0b;
@@ -55,6 +67,69 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
+/* アフィリエイト画像カード：画像＋ボタンの一体型カード */
+.affiliate-card {
+  display: block;
+  max-width: 420px;
+  margin: 1.4em auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.affiliate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.post-content a.affiliate-card {
+  border-bottom: none;
+}
+.affiliate-card img {
+  margin: 0;
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+.affiliate-card-label {
+  display: block;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05em;
+  padding: 12px 16px;
+  letter-spacing: 0.03em;
+}
+.affiliate-card-label::after {
+  content: " ›";
+}
+
+/* アフィリエイトCTAボタン：丸みのある赤いボタン */
+a.affiliate-cta {
+  display: inline-block;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05em;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border-bottom: none;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  margin: 0.8em 0;
+  letter-spacing: 0.03em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.post-content a.affiliate-cta {
+  border-bottom: none;
+  color: #fff;
+}
+a.affiliate-cta:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.45);
+}
+
 /* 表：カラフルなヘッダー＋しま模様 */
 .post-content table {
   width: 100%;
@@ -63,6 +138,7 @@
   font-size: 0.95em;
   border-radius: 8px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 .post-content table th {
   background: linear-gradient(135deg, #0e7490, #2563eb);
@@ -94,6 +170,7 @@
   border-radius: 10px;
   padding: 14px 18px;
   margin: 1.4em 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .callout p { margin: 0.4em 0; }
 
@@ -151,4 +228,5 @@
   }
   .post-content h2 { font-size: 1.15em; }
   .post-content { max-width: 100%; }
+  .affiliate-card { max-width: 100%; }
 }
