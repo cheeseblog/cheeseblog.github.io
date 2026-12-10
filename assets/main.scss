@@ -341,3 +341,23 @@ a.affiliate-cta:hover {
     width: 100% !important;
   }
 }
+
+/* チャプター：h2ごとにほんのり色が変わるカード */
+.chapter {
+  border-radius: 24px;
+  padding: 1.8em 22px;
+  margin: 2em 0;
+}
+.chapter h2 {
+  margin-top: 0;
+}
+.chapter-1 { background: #0e0e10; }
+.chapter-2 { background: #12141c; }
+.chapter-3 { background: #171310; }
+.chapter-4 { background: #101613; }
+@media (max-width: 600px) {
+  .chapter {
+    padding: 1.4em 16px;
+    border-radius: 18px;
+  }
+}
