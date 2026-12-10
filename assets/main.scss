@@ -3,22 +3,22 @@
 
 @import "minima";
 
-/* ===== ライトテーマ：薄いグレー背景・黒文字・Apple風ミニマル・スマホで横スクロールなし ===== */
+/* ===== ライトテーマ：白背景・チャプターは薄いグレー・黒文字・Apple風ミニマル・スマホで横スクロールなし ===== */
 
-/* 全体：薄いグレー背景・黒文字 */
+/* 全体：白背景・黒文字 */
 body {
-  background: #f5f5f7;
+  background: #ffffff;
   color: #1d1d1f;
   overflow-x: hidden;
 }
 .page-content {
-  background: #f5f5f7;
+  background: #ffffff;
 }
 .wrapper {
   background: transparent;
 }
 .site-header {
-  background: #f5f5f7;
+  background: #ffffff;
   border-top: 1px solid #d2d2d7;
   border-bottom: 1px solid #d2d2d7;
 }
@@ -29,7 +29,7 @@ body {
   color: #1d1d1f;
 }
 .site-footer {
-  background: #f5f5f7;
+  background: #ffffff;
   color: #6e6e73;
   border-top: 1px solid #d2d2d7;
 }
@@ -114,7 +114,7 @@ body {
   margin: 2em auto;
   border-radius: 18px;
   overflow: hidden;
-  background: #ffffff;
+  background: #f5f5f7;
   border: 1px solid #d2d2d7;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
   text-align: center;
@@ -185,7 +185,7 @@ a.affiliate-cta:hover {
   overflow: hidden;
 }
 .post-content table th {
-  background: #f5f5f7;
+  background: #ffffff;
   color: #1d1d1f;
   padding: 12px 14px;
   text-align: left;
@@ -201,7 +201,7 @@ a.affiliate-cta:hover {
   background: #fafafa;
 }
 .post-content table tr:hover td {
-  background: #f5f5f7;
+  background: #e8e8ed;
 }
 
 /* クイックスコア表：ラベルはグレー小文字、値は大きな黒い数字 */
@@ -259,7 +259,7 @@ a.affiliate-cta:hover {
 /* 引用：薄いグレーのボックス */
 .post-content blockquote {
   border-left: 4px solid #d2d2d7;
-  background: #f5f5f7;
+  background: #ffffff;
   padding: 16px 20px;
   border-radius: 0 12px 12px 0;
   color: #6e6e73;
@@ -351,10 +351,10 @@ a.affiliate-cta:hover {
 .chapter h2 {
   margin-top: 0;
 }
-.chapter-1 { background: #ffffff; }
-.chapter-2 { background: #eef2f9; }
-.chapter-3 { background: #faf6ef; }
-.chapter-4 { background: #eef6ef; }
+.chapter-1 { background: #f5f5f7; }
+.chapter-2 { background: #f0f2f6; }
+.chapter-3 { background: #f6f2ec; }
+.chapter-4 { background: #eff4ef; }
 @media (max-width: 600px) {
   .chapter {
     padding: 1.4em 16px;
