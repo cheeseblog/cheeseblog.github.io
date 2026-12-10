@@ -3,22 +3,22 @@
 
 @import "minima";
 
-/* ===== ダークテーマ：黒背景・白文字・Apple風ミニマル・スマホで横スクロールなし ===== */
+/* ===== ダークテーマ：濃いグレー背景・白文字・Apple風ミニマル・スマホで横スクロールなし ===== */
 
-/* 全体：黒背景・白文字 */
+/* 全体：濃いグレー背景・白文字 */
 body {
-  background: #000;
+  background: #161617;
   color: #f5f5f7;
   overflow-x: hidden;
 }
 .page-content {
-  background: #000;
+  background: #161617;
 }
 .wrapper {
   background: transparent;
 }
 .site-header {
-  background: #000;
+  background: #161617;
   border-top: 1px solid #333;
   border-bottom: 1px solid #333;
 }
@@ -29,7 +29,7 @@ body {
   color: #f5f5f7;
 }
 .site-footer {
-  background: #000;
+  background: #161617;
   color: #a1a1a6;
   border-top: 1px solid #333;
 }
@@ -114,7 +114,7 @@ body {
   margin: 2em auto;
   border-radius: 18px;
   overflow: hidden;
-  background: #1d1d1f;
+  background: #26262a;
   border: 1px solid #3a3a3c;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
   text-align: center;
@@ -185,7 +185,7 @@ a.affiliate-cta:hover {
   overflow: hidden;
 }
 .post-content table th {
-  background: #1d1d1f;
+  background: #26262a;
   color: #f5f5f7;
   padding: 12px 14px;
   text-align: left;
@@ -201,7 +201,7 @@ a.affiliate-cta:hover {
   background: #111;
 }
 .post-content table tr:hover td {
-  background: #1d1d1f;
+  background: #26262a;
 }
 
 /* クイックスコア表：ラベルはグレー小文字、値は大きな白い数字 */
@@ -223,7 +223,7 @@ a.affiliate-cta:hover {
   border-radius: 18px;
   padding: 18px 22px;
   margin: 1.6em 0;
-  background: #1d1d1f;
+  background: #26262a;
   border-left: 4px solid #2997ff;
 }
 .callout p { margin: 0.4em 0; }
@@ -259,7 +259,7 @@ a.affiliate-cta:hover {
 /* 引用：濃いグレーのボックス */
 .post-content blockquote {
   border-left: 4px solid #3a3a3c;
-  background: #1d1d1f;
+  background: #26262a;
   padding: 16px 20px;
   border-radius: 0 12px 12px 0;
   color: #a1a1a6;
@@ -302,7 +302,7 @@ a.affiliate-cta:hover {
     box-shadow: none;
   }
   .post-content table tr {
-    background: #1d1d1f;
+    background: #26262a;
     border: 1px solid #3a3a3c;
     border-radius: 12px;
     margin-bottom: 10px;
@@ -351,10 +351,10 @@ a.affiliate-cta:hover {
 .chapter h2 {
   margin-top: 0;
 }
-.chapter-1 { background: #0e0e10; }
-.chapter-2 { background: #12141c; }
-.chapter-3 { background: #171310; }
-.chapter-4 { background: #101613; }
+.chapter-1 { background: #1d1d1f; }
+.chapter-2 { background: #1f222e; }
+.chapter-3 { background: #221e19; }
+.chapter-4 { background: #1b211d; }
 @media (max-width: 600px) {
   .chapter {
     padding: 1.4em 16px;
