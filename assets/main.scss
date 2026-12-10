@@ -163,11 +163,18 @@ a.affiliate-cta:hover {
   background: #f5f5f7;
 }
 
-/* クイックスコア表：1列目を目立たせる */
+/* クイックスコア表：1列目を目立たせる。値はApple風の大きな数字で */
 .post-content table.score-table td:first-child {
   font-weight: 600;
-  color: #1d1d1f;
+  color: #6e6e73;
   white-space: nowrap;
+  font-size: 0.9em;
+}
+.post-content table.score-table td:last-child {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #1d1d1f;
+  letter-spacing: -0.01em;
 }
 
 /* コールアウトボックス共通：Apple風の薄いグレー＋左のアクセント線 */
