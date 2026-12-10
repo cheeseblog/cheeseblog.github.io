@@ -1,0 +1,128 @@
+---
+---
+
+@import "minima";
+
+/* ===== 見やすくカラフルに：記事デザイン ===== */
+
+/* 見出し：色付きの帯 */
+.post-content h2 {
+  background: linear-gradient(90deg, #0e7490, #2563eb);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 2em;
+  font-size: 1.35em;
+}
+.post-content h3 {
+  border-left: 6px solid #f59e0b;
+  padding-left: 10px;
+  margin-top: 1.6em;
+}
+
+/* 商品画像：中央寄せ・角丸・影 */
+.post-content img {
+  display: block;
+  margin: 1em auto;
+  max-width: 420px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 表：カラフルなヘッダー＋しま模様 */
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95em;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.post-content table th {
+  background: linear-gradient(135deg, #0e7490, #2563eb);
+  color: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+.post-content table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.post-content table tr:nth-child(even) td {
+  background: #f0f9ff;
+}
+.post-content table tr:hover td {
+  background: #e0f2fe;
+}
+
+/* クイックスコア表：1列目を目立たせる */
+.post-content table.score-table td:first-child {
+  font-weight: 700;
+  color: #0e7490;
+  white-space: nowrap;
+}
+
+/* コールアウトボックス共通 */
+.callout {
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 1.2em 0;
+}
+.callout p { margin: 0.4em 0; }
+
+/* まとめボックス：青 */
+.callout-summary {
+  background: #eff6ff;
+  border: 2px solid #2563eb;
+}
+.callout-summary strong { color: #1d4ed8; }
+
+/* メリットボックス：緑 */
+.callout-pros {
+  background: #f0fdf4;
+  border: 2px solid #22c55e;
+}
+.callout-pros strong { color: #15803d; }
+
+/* 注意点ボックス：オレンジ */
+.callout-cons {
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+}
+.callout-cons strong { color: #b45309; }
+
+/* 価格バッジ */
+.price-badge {
+  font-size: 1.6em;
+  font-weight: 800;
+  color: #dc2626;
+}
+
+/* 星評価 */
+.stars { color: #f59e0b; letter-spacing: 2px; }
+
+/* 引用：まとめ部分を目立たせる */
+.post-content blockquote {
+  border-left: 5px solid #2563eb;
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  color: #334155;
+}
+
+/* 行間を広げて読みやすく */
+.post-content p, .post-content li {
+  line-height: 1.9;
+}
+
+/* スマホ：表を横スクロール可能に */
+@media (max-width: 600px) {
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.85em;
+  }
+  .post-content h2 { font-size: 1.15em; }
+}
