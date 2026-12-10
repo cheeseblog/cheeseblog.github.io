@@ -1,0 +1,20 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var content = document.querySelector('.post-content');
+  if (!content) return;
+  var chapters = [];
+  var current = null;
+  Array.prototype.slice.call(content.childNodes).forEach(function (node) {
+    if (node.nodeType === 1 && node.tagName === 'H2') {
+      current = document.createElement('section');
+      current.className = 'chapter';
+      content.insertBefore(current, node);
+      chapters.push(current);
+    }
+    if (current) { current.appendChild(node); }
+  });
+  chapters.forEach(function (sec, i) {
+    sec.classList.add('chapter-' + ((i % 4) + 1));
+  });
+});
+</script>
